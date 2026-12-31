@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru" data-theme="$theme">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103c3d;--paper:#eff6ed;--sea:#057977;--haze:#96d6c6;--sun:#ffbc5f;--sky:#d4ede4}
+[data-theme=ночь]{--ink:#edeaff;--paper:#151429;--sea:#6351a1;--haze:#be9eda;--sun:#ffd594;--sky:#2b245b}
+[data-theme=песок]{--ink:#481e18;--paper:#fcf2df;--sea:#a43d27;--haze:#f39967;--sun:#ffdb70;--sky:#f4d0a6}
+[data-theme=лес]{--ink:#152f24;--paper:#eff2d9;--sea:#236248;--haze:#98b676;--sun:#ffe570;--sky:#dae5bf}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 system-ui;overflow-wrap:anywhere}
+main{width:min(90vw,1320px);margin:auto}nav,footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:24px 0}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+nav svg{width:53px;height:30px}
+header{display:grid;grid-template-columns:1.16fr 1fr;gap:6%;padding:4vw 0 6vw;align-items:center;border-top:1px solid}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.048em;font-weight:400;text-wrap:balance;line-height:1.02}
+h1{font-size:clamp(38px,5.1vw,86px);margin:0 0 28px}
+p{max-width:56ch;white-space:pre-line}
+header p{font-size:clamp(17px,1.42vw,24px)}
+header a{display:inline-flex;gap:34px;background:var(--ink);color:var(--paper);padding:12px 23px;border-radius:32px;text-decoration:none;margin-top:12px;align-items:center;font-size:15px}
+header a:hover{opacity:.83}
+.art{width:100%;border-radius:52% 52% 6px 6px;max-height:62vh;background:var(--sky)}
+section{border-top:1px solid;display:grid;grid-template-columns:1fr 2fr;gap:5%;padding:42px 0 68px}
+h2{font-size:clamp(35px,4vw,60px);margin:0}
+details{border-bottom:1px solid color-mix(in srgb,var(--ink) 32%,transparent)}
+summary{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:22px;cursor:pointer;font-size:clamp(20px,2.1vw,32px);line-height:1.2;padding:22px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary small{font:13px monospace;opacity:.72}
+summary:after{content:'+'}details[open] summary:after{content:'−'}
+details p{margin:0 0 26px 38px}
+footer{border-top:1px solid;justify-content:flex-end}
+@media(max-width:740px){nav{padding:15px 0}header,section{display:block}header{padding:38px 0}header a{margin:8px 0 30px}.art{max-height:305px;border-radius:140px 140px 3px 3px}h2{margin-bottom:20px}section{padding:35px 0}}
+</style>
+<main id="top">
+<nav><svg viewBox="0 0 54 30" aria-hidden="true"><path fill="currentColor" d="M0 29 18 2v27zm18 0L36 2v27zm18 0L54 2v27z"/></svg><a href="#sections">Содержание ↓</a></nav>
+<header>
+<div><h1>$title</h1><p>$lead</p><a id="more" href="#sections">Подробнее <span>↘</span></a></div>
+<svg aria-hidden="true" class="art" viewBox="0 0 520 520" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="waves" width="13" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 13 0" stroke="var(--sky)" opacity=".32"/></pattern></defs>
+<circle cx="305" cy="189" r="95" fill="var(--sun)"/>
+<path fill="var(--haze)" d="M0 152Q87 164 203 261T520 249V520H0"/>
+<path fill="var(--sea)" d="M0 338Q206 348 305 244T520 165V520H0"/>
+<path fill="url(#waves)" d="M0 338Q206 348 305 244T520 165V520H0"/>
+<path fill="var(--paper)" d="M0 236Q105 226 240 350T520 407V520H0" opacity=".8"/>
+<path fill="var(--ink)" d="M0 475C154 392 340 471 520 305V520H0"/>
+<g fill="none" stroke="var(--ink)" stroke-width="2.7" stroke-linecap="round"><path d="M149 151q13 0 20 9 2-11 13-16m-75 42q12 0 17 7 3-10 12-14m49 20q10 0 13 5 2-7 11-11"/></g>
+</svg>
+</header>
+<section id="sections"><h2>Содержание</h2><div>
+<details open><summary><small>01</small><span>$heading1</span></summary><p>$body1</p></details>
+<details><summary><small>02</small><span>$heading2</span></summary><p>$body2</p></details>
+<details><summary><small>03</small><span>$heading3</span></summary><p>$body3</p></details>
+</div></section>
+<footer><a href="#top">Наверх ↑</a></footer>
+</main></html>

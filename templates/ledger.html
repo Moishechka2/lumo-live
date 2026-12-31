@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Расходы · Lumo</title>
+<style>
+:root{--ink:#163744;--muted:#48636e;--accent:#006756;--line:#d3e2e5;--tint:#edf5f6;--teal:#16917b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(91%,1020px);margin:clamp(18px,4vw,48px) auto}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1,h2,p,ol{margin:0}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.04em}
+a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--accent);font-size:14px;font-weight:650}
+#xlsx{background:var(--accent);border-color:var(--accent);color:white}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #1661ad;outline-offset:3px}
+section{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:6%;margin:30px 0 36px}
+section>div{min-width:0}
+h2,small,p{font-size:14px;color:var(--muted)}
+h2{font-weight:550;margin-bottom:8px}
+strong{font-size:clamp(29px,4.7vw,54px);font-weight:600;line-height:1.12;letter-spacing:-.045em;display:block;margin:6px 0;overflow-wrap:anywhere}
+ol{list-style:none;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;column-gap:12px;align-items:baseline;margin-top:12px;font-size:15px}
+li span{overflow-wrap:anywhere}
+b{font-weight:600}
+em{text-align:right;font-size:14px;font-style:normal;color:var(--accent)}
+i{display:block;grid-column:1/-1;background:var(--tint);height:5px;margin-top:5px;border-radius:4px}
+i:before{content:"";display:block;width:var(--share);height:100%;border-radius:inherit;background:var(--teal)}
+.sales{margin-bottom:20px;max-width:76ch}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+td,th{padding:14px 12px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+th{text-align:left;font-weight:500}
+thead th{text-align:right;color:var(--muted);background:var(--tint);font-size:14px}
+thead th:first-child{text-align:left;width:34%}
+thead th:nth-child(2){width:10%}
+thead th:nth-child(3){width:20%}
+thead th:last-child{width:14%}
+th span{display:inline-block;width:2em;color:var(--muted);font-size:13px;font-weight:400}
+tbody td:nth-child(4),tfoot tr>*{font-weight:650}
+tbody td:last-child{color:var(--accent)}
+tbody tr:hover{background:#f6fafb}
+tfoot{background:#e2f4ef}
+footer{margin-top:20px;max-width:75ch}
+footer p{font-size:13px;margin:6px 0}
+@media(max-width:760px){
+ section{display:block;margin:24px 0}
+ section>div+div{margin-top:22px}
+ thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ table,tbody,tfoot{display:block}
+ tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 8px;padding:13px 0;border-bottom:1px solid var(--line)}
+ td,th{padding:0;border:none;text-align:left}
+ tbody th{grid-column:1/3;min-width:0}
+ tbody td{font-size:14px;color:var(--muted)}
+ tbody td:nth-child(2){grid-row:2;padding-left:1.85em}
+ tbody td:nth-child(2):after{content:" ×"}
+ tbody td:nth-child(3){grid-row:2}
+ tbody td:nth-child(3):after,tbody td:nth-child(4):after{content:" ₽"}
+ tbody td:nth-child(4){grid-column:3;grid-row:1;text-align:right;font-size:16px;color:var(--ink)}
+ tbody td:last-child{grid-column:3;text-align:right}
+ tfoot tr{grid-template-columns:auto 1fr;padding:12px}
+ tfoot td{text-align:right}
+}
+@media(max-width:490px){
+ nav{width:100%}a{flex:1;padding:8px 5px}
+ li{grid-template-columns:minmax(0,1fr) auto 68px;column-gap:6px;font-size:14px}
+ em{font-size:13px}
+}
+@media(max-width:360px){li{grid-template-columns:1fr auto}li span{grid-column:1/-1}}
+@media print{main{width:100%;margin:0}nav,footer{display:none}tr,li{break-inside:avoid}body{font-size:11pt}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Расходы</h1>
+<nav aria-label="Скачать таблицу">
+<a id="csv" download="Расходы.csv" href="data:text/csv;charset=utf-8;base64,$data">Скачать CSV</a>
+<a id="xlsx" download="Расходы.xlsx" href="data:$mime;base64,$book"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v10m-4-4 4 4 4-4M2 12v4h14v-4"/></svg>Скачать XLSX</a>
+</nav>
+</header>
+<section aria-label="Сводка">
+<div><small>Общая сумма</small><strong>$total ₽</strong><small>Позиций в списке — $count</small><p>$comparison</p></div>
+<div>$ranking</div>
+</section>
+$sales
+<table aria-label="Расходы по позициям">
+<thead><tr><th scope="col">Позиция</th><th scope="col">Кол.</th><th scope="col">Цена, ₽</th><th scope="col">Сумма, ₽</th><th scope="col">Доля</th></tr></thead>
+<tbody>$table</tbody>
+<tfoot><tr><th scope="row">Итого</th><td colspan="4">$total ₽</td></tr></tfoot>
+</table>
+<footer>
+<p>В XLSX можно менять количество и цену. Формулы пересчитают суммы и доли.</p>
+<p>При импорте CSV выберите UTF-8 и разделитель «точка с запятой».</p>
+</footer>
+</main>
+</body>
+</html>

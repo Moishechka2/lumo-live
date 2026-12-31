@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проекты Lumo</title>
+<style>
+*{box-sizing:border-box}html{background:#121419;color:#f4f4f1;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0;display:grid;grid-template-columns:258px minmax(0,1fr);height:100dvh;color-scheme:dark}a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}button{background:none;border:0;text-align:left}a:focus-visible,button:focus-visible{outline:2px solid #b1f5db;outline-offset:3px}aside{background:#1b1e24;border-right:1px solid #2b3038;padding:26px 15px 20px;display:flex;flex-direction:column;min-height:0}header{display:flex;align-items:center;gap:12px;padding:0 10px 24px;font-size:23px;font-weight:675;letter-spacing:-.7px}header svg{width:39px;height:39px}header span{font-size:12px;color:#a6adb9;letter-spacing:0;font-weight:500;display:block}.tag{margin:18px 12px 12px;color:#969eaf;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px}nav{display:grid;gap:6px}nav button{display:flex;align-items:center;gap:11px;width:100%;padding:12px 10px;border-radius:12px;font-weight:570;letter-spacing:-.1px;line-height:1.35}nav svg{width:36px;height:36px;padding:7px;flex-shrink:0;border-radius:10px;background:var(--tint);color:var(--ink)}nav button:hover,.aux:hover{background:#2a2e36}nav small{display:block;color:#aab1bd;font-size:12px;margin-top:3px;font-weight:400;letter-spacing:0}nav button[aria-pressed=true]{background:#373d49;color:white}nav button[aria-pressed=true] small{color:#d1d7e1}aside footer{margin-top:auto;padding-top:20px}aside p{font-size:12px;color:#aab1bd;padding:0 10px}aside footer a{display:flex;justify-content:space-between;padding:11px;border:1px solid #424852;border-radius:11px;font-size:14px;font-weight:550}aside footer a span{color:#a7e4cf}
+main{min-width:0;min-height:0;display:flex;flex-direction:column;padding:27px clamp(18px,2.4vw,47px) 18px;gap:20px}section{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}h1{font-size:clamp(25px,2.3vw,39px);line-height:1.14;letter-spacing:-.045em;margin:0 0 7px;font-weight:620}p{margin:0 0 10px}#description{color:#b0b9c9;margin:0;max-width:62ch;font-size:14px;letter-spacing:.005em}#buttons{display:flex;gap:10px;align-items:center}#buttons a{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:10px 15px;border-radius:11px;font-size:14px;font-weight:610}#buttons .aux{border:1px solid #404650}#open{color:#102d28;background:#a0e4cf}#open:hover{background:#c2f5df}#paper{flex:1;min-height:360px;position:relative;overflow:hidden;border:1px solid #313741;border-radius:16px;background:#1a1e25;box-shadow:0 14px 36px #06090d33}iframe,video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#101419}video{object-fit:contain}main footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#adb6c5;gap:10px;flex-wrap:wrap;line-height:1.35}main footer a{color:#d7e7e6;border-bottom:1px solid #61787a}#prior{white-space:nowrap}body [hidden]{display:none!important}
+@media(min-width:1040px) and (max-width:1390px){#description{max-width:47ch}}
+@media(max-width:980px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}aside{border-right:0;border-bottom:1px solid #303642;padding:12px 15px}header{padding:0 3px 12px;font-size:18px;gap:8px;line-height:1.15}header svg{width:32px;height:32px}header span{display:inline;margin-left:10px}.tag,aside p{display:none}aside footer{position:absolute;right:13px;top:11px;padding:0}aside footer a{padding:7px 10px;font-size:13px;gap:10px}nav{display:flex;overflow:auto;scrollbar-width:none;gap:4px}nav button{width:auto;white-space:nowrap;font-size:14px;padding:7px 10px;gap:7px}nav svg{height:27px;width:27px;padding:5px;border-radius:7px}nav small{display:none}main{padding:15px;gap:14px}#buttons a{padding:7px 10px;min-height:30px;font-size:13px}#description{font-size:13px}#paper{border-radius:11px}}
+@media(max-width:535px){main{padding:13px 10px 9px;gap:10px}#description{font-size:12px}aside{padding:9px 5px}section{gap:9px}h1{font-size:23px;margin-bottom:4px}aside footer a{padding:6px 8px}main footer{font-size:12px}main footer span{display:none}}
+</style></head>
+<body>
+<aside>
+<header><!--ICON--><div>Lumo<span>Локальные проекты</span></div></header>
+<div class="tag">Результаты</div>
+<nav id="list" aria-label="Готовые проекты"></nav>
+<footer><p>Чтобы дать правку, откройте нужный проект в «Примерах» Live и нажмите «Правки».</p><a href="http://127.0.0.1:8766/" target="_blank" rel="noopener">Открыть Live <span>↗</span></a></footer>
+</aside>
+<main>
+<section><div><h1 id="title"></h1><p id="description"></p></div><div id="buttons"><a id="zip" class="aux" download>Исходники ↓</a><a id="open" target="_blank" rel="noopener">Открыть отдельно ↗</a></div></section>
+<div id="paper"></div>
+<footer><span id="note"></span><a id="prior" target="_blank" rel="noopener"></a></footer>
+</main>
+<script>
+const data=[
+ ['Урок рядом','Учебная платформа','Урок рядом — от команды.html','16 тем для начальной школы. Поиск, озвученные слайды, тренировка и материалы для печати.','Урок рядом — от команды.zip','Классная — из мысли.html','Ранний вариант','По открытым разборам заданий УМК. Оригиналы учебников не сверены.','#f2d6c1','#82411f','M12 5Q7 2 2 4V19Q7 17 12 20Q17 17 22 19V4Q17 2 12 5V20'],
+ ['Тихий сад','Магазин','Тихий сад — доставка.html','Выберите растение и измените количество в корзине. От 4 000 ₽ доставка становится бесплатной.','Тихий сад — доставка.zip','Тихий сад.html','До добавления доставки','Пример магазина. Без оплаты и отправки заказа.','#c3e6bf','#205735','M4 20L16 8M6 17C1 7 11 3 21 3C21 14 16 22 6 17Z'],
+ ['Монтажная','Планировщик съёмки','Монтажная.html','Создавайте сцены, меняйте порядок, смотрите таймкоды и включайте фильтр «Только неснятые».','Монтажная.zip','Монтажная — первая версия.html','До фильтра','Чтобы изменения сохранились в браузере, откройте приложение отдельно.','#ffdf9a','#66421b','M3 9H21V20H3ZM3 9L2 5L20 2L21 6ZM8 4L11 7M14 3L17 6M8 9L5 13M15 9L12 13M21 9L18 13'],
+ ['Видеообзор','Запись с озвучкой','Тихий сад — обзор с правкой.mp4','Запись работы магазина в Chrome. Три главы и озвучка на русском языке.',null,'Тихий сад — обзор.mp4','До правки голоса','26 секунд · 1600 × 900 · MP4','#cdbde9','#482667','M3 6H15V18H3ZM15 10L21 7V17L15 14ZM6 9L11 12L6 15Z'],
+ ['Офис в 3D','Журнал девяти запусков','Офис Lumo — выпуск 0.26.html','Выберите запуск и нажмите «Повторить». Нажмите на сотрудника, чтобы посмотреть его задачу.',null,null,null,'Сохранённая запись событий. Время можно ускорить до 32 раз.','#b7d8f3','#133d68','M12 2L3 7V17L12 22L21 17V7ZM3 7L12 12L21 7M12 12V22M8 5L16 10']
+]
+const $=id=>document.getElementById(id)
+const screens=new Map()
+function render(){
+ let i=Number(location.hash.slice(1));if(!data[i])i=0
+ const [title,type,url,desc,zip,original,label,note]=data[i]
+ document.title=title+' · Проекты Lumo'
+ for(const [j,button] of [...$('list').children].entries())button.setAttribute('aria-pressed',j===i)
+ $('title').textContent=title;$('description').textContent=desc;$('open').href=url
+ $('prior').hidden=!original;$('prior').textContent=(label||'')+' ↗';$('prior').href=original||'#'
+ $('zip').hidden=!zip;$('zip').href=zip||'#';$('note').textContent=note
+ for(const [n,frame] of screens){frame.hidden=n!==i;if(frame.hidden&&frame.pause)frame.pause();if(n===4&&i!==4){frame.remove();screens.delete(n)}}
+ if(screens.has(i))return
+ const video=url.endsWith('.mp4')
+ const node=document.createElement(video?'video':'iframe')
+ if(video){node.controls=true;node.playsInline=true;node.preload='metadata'}
+ else node.setAttribute('sandbox','allow-scripts allow-downloads allow-modals')
+ node.title=title;node.src=url;screens.set(i,node);$('paper').append(node)
+}
+data.forEach((v,i)=>{
+ const b=document.createElement('button')
+ b.style.setProperty('--tint',v[8]);b.style.setProperty('--ink',v[9])
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+v[10]+'"/></svg><div>'+v[0]+'<small>'+v[1]+'</small></div>'
+ b.onclick=()=>location.hash=i;$('list').append(b)
+})
+window.addEventListener('hashchange',render);render()
+</script></body></html>

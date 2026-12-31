@@ -1,0 +1,1 @@
+{"name":"lumo-room","private":true,"type":"module","scripts":{"build":"esbuild scene.js --bundle --platform=browser --target=safari16 --loader:.css=text --minify --outfile=../room.js"},"devDependencies":{"esbuild":"0.28.2","three":"0.170.0"}}

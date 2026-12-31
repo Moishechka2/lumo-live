@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Классная · Уроки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153f36;background:#f7f6ef;font:16px/1.45 system-ui}header,main{max-width:1180px;margin:auto;padding:0 5%}header{display:flex;align-items:center;justify-content:space-between;height:82px;border-bottom:1px solid #d5dad1}b{font-size:23px;letter-spacing:-1px}small{font-size:13px;font-weight:600}b i{display:inline-block;background:#ffb94b;padding:0 9px;border-radius:8px;transform:rotate(-9deg);margin-right:7px}h1,h2,p{margin:0}h1{font:normal clamp(40px,6vw,78px)/1.04 Georgia;letter-spacing:-.05em;margin:40px 0 25px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 28px}button,select,input{font:inherit;cursor:pointer;background:white;color:inherit;padding:12px 17px;border-radius:13px;border:1px solid #c6d0c8}input{cursor:text;min-width:120px;flex:1;width:100%}button:hover,select:hover{border-color:currentColor}button:disabled{opacity:.45}button.primary{background:#154f41;color:white;border:0}article{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;background:white;margin:15px 0 30px;box-shadow:0 6px 25px #37442709}section{padding:clamp(22px,3vw,42px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}h2{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;line-height:1.13}aside{display:grid;place-items:center;min-height:210px;background-color:var(--paper);background-image:linear-gradient(#ffffff55 1px,transparent 1px),linear-gradient(90deg,#ffffff55 1px,transparent 1px);background-size:27px 27px}aside strong{display:block;transform:rotate(-6deg);font:bold clamp(42px,5vw,68px) Georgia;letter-spacing:-.05em;padding:12px 24px;border-radius:14px;background:#fffbea;box-shadow:5px 7px #18352e;position:relative}aside strong:before{content:'✦';position:absolute;top:-46px;right:-33px;color:#154f41;font-size:48px}footer{margin:18px 0 48px;color:#49675e}dialog{border:none;border-radius:24px;padding:24px;width:min(900px,96vw);color:inherit}dialog::backdrop{background:#142c28b8}dialog div{display:flex;gap:8px;align-items:center;justify-content:space-between}dialog section{margin:18px 0;background:#f7f5eb;border-radius:16px;min-height:36vh;font-size:clamp(19px,3vw,34px)}dialog section h2{font-size:1.3em}form{display:flex;gap:8px;flex-wrap:wrap;width:100%;font-size:18px}output{font-size:18px}dialog:fullscreen{width:100%;height:100%;max-width:none;max-height:none}dialog:fullscreen section{min-height:68vh}@media(max-width:680px){article{grid-template-columns:1fr}aside{min-height:165px}header{height:65px}header small{max-width:105px}dialog{padding:14px}button,select{padding:10px;font-size:14px}dialog div{flex-wrap:wrap}}@media print{body>*:not(dialog),dialog button,form{display:none}dialog{position:static;width:100%;max-height:none}}
+article,section,aside,aside strong,dialog,dialog div,#meta,select{min-width:0;max-width:100%;overflow-wrap:anywhere}aside strong{max-width:80%;font-size:clamp(32px,4vw,48px)}aside{overflow:hidden}dialog section{white-space:pre-line}form input{max-width:100%}
+</style>
+<header><b><i>К</i> Классная</b><small>Библиотека учителя</small></header>
+<main><h1>Что сегодня на уроке?</h1>
+<nav><select id="grade" aria-label="Класс"><option value="">Все классы</option></select><select id="subject" aria-label="Предмет"><option value="">Все предметы</option></select><input id="query" type="search" placeholder="Поиск по теме" aria-label="Поиск по теме"><button id="reset">Сбросить</button></nav>
+<small id="count" aria-live="polite"></small><footer>Материалы и ключи ответов предоставлены автором подборки.</footer><div id="catalog"></div></main>
+<dialog id="deck"><div><small id="meta"></small><button id="closeDeck">Закрыть ×</button></div><section aria-live="polite"><h2 id="heading"></h2><p id="content"></p><form><input required aria-label="Ответ" placeholder="Ваш ответ" autocomplete="off"><button class="primary">Проверить</button></form><output></output></section><div><button id="prev">← Назад</button><small id="step"></small><button class="primary" id="next">Дальше →</button></div></dialog>
+<script>
+const lessons=__LESSON_DATA__
+const $=s=>document.querySelector(s),deck=$('#deck')
+for(const n of [...new Set(lessons.map(l=>l[0]))].sort((a,b)=>a-b))$('#grade').add(new Option(n+' класс',String(n)))
+for(const name of new Set(lessons.map(l=>l[1])))$('#subject').add(new Option(name,name))
+let active,n
+function show(){
+ const rows=lessons.filter(l=>(!$('#grade').value||l[0]==$('#grade').value)&&(!$('#subject').value||l[1]==$('#subject').value)&&l[2].toLowerCase().includes($('#query').value.toLowerCase().trim()))
+ $('#count').textContent=rows.length?'Найдено уроков · '+rows.length:'Нет совпадений. Попробуйте другую тему.'
+ $('#catalog').replaceChildren()
+ for(const l of rows){
+ const a=document.createElement('article')
+ a.innerHTML='<aside><strong></strong></aside><section><small></small><h2></h2><p></p><button class="primary">Открыть урок →</button><small>5 слайдов · Задание с проверкой</small></section>'
+ a.style.setProperty('--paper',['#badccc','#ffcb86','#bccdf6'][lessons.indexOf(l)%3])
+ a.querySelector('strong').textContent=l[3]
+ a.querySelector('small').textContent=l[0]+' класс / '+l[1]
+ a.querySelector('h2').textContent=l[2]
+ a.querySelector('p').textContent=l[4]
+ a.querySelector('button').onclick=()=>{active=l;n=0;slide();deck.showModal()}
+ $('#catalog').append(a)
+ }}
+function slide(){
+ const l=active
+ $('#meta').textContent=l[0]+' класс · '+l[1]
+ $('#heading').textContent=[l[2],'Разберём тему','Пример','Попробуй сам','Проверяем вместе'][n]
+ $('#content').textContent=l[[4,5,6,7,9][n]]
+ $('#step').textContent=(n+1)+' / 5'
+ $('form').style.display=n===3?'flex':'none'
+ $('form input').value='';$('output').textContent=''
+ $('#prev').disabled=!n;$('#next').textContent=n===4?'К урокам':'Дальше →'
+}
+$('form').onsubmit=e=>{e.preventDefault();$('output').textContent=$('form input').value.trim().toLowerCase()===active[8].toLowerCase()?'Верно!':'Попробуй ещё раз.'}
+$('#prev').onclick=()=>{if(n){n--;slide()}}
+$('#next').onclick=()=>{if(n===4)deck.close();else{n++;slide()}}
+$('#closeDeck').onclick=()=>deck.close()
+deck.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))$(e.key==='ArrowLeft'?'#prev':'#next').click()}
+$('nav').oninput=show
+$('#reset').onclick=()=>{$('nav input').value='';document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);show()}
+show()
+</script></html>

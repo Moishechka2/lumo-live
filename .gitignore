@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+__pycache__/
+*.sqlite*
+.env
+.env.*
+output/
+data/
+.astra/
+.DS_Store
+engine/vm.txt
+room.js
+workbench.js

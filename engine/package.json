@@ -1,0 +1,1 @@
+{"name":"lumo-web-engine","private":true,"type":"module","scripts":{"build":"sh build.sh"},"dependencies":{"@jitl/quickjs-singlefile-browser-release-sync":"0.32.0","dompurify":"3.5.2","quickjs-emscripten-core":"0.32.0"}}

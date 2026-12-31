@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Учебная биржа</title><style>body{background:#101820;color:#eee;font:16px system-ui;max-width:780px;margin:6vh auto;padding:20px}button,input{font:inherit;padding:12px;border:0;border-radius:8px;margin:5px;background:#d3fbdf}input{width:120px;background:white}output{display:block;color:#89edbc;font-size:21px;margin:24px 0}li{padding:7px}</style>
+<h1>Учебная биржа</h1>Вымышленный актив LMO · цены вводятся вручную · без подключения к брокеру. Баланс сбрасывается при перезагрузке.
+<output></output><label>Цена <input type=number min=1 value=100></label><label>Штук <input type=number min=1 value=1></label><p><button>Купить</button><button>Продать</button></p><p role=status></p><ol></ol>
+<script>
+let cash=100000,lots=0;const [p,q]=document.querySelectorAll('input'),statusLine=document.querySelector('[role=status]')
+function draw(){document.querySelector('output').textContent='Доступно '+cash+' ₽  ·  '+lots+' LMO  ·  Итого '+(cash+lots*Number(p.value))+' ₽'}
+p.oninput=draw;draw()
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{let price=Number(p.value),qty=Number(q.value),v=i?-qty:qty
+if(![price,qty].every(x=>Number.isSafeInteger(x)&&x>0&&x<=1000000)||cash<price*v||lots+v<0||!Number.isSafeInteger(cash-price*v)){statusLine.textContent='Проверьте цену, количество и баланс';return}
+cash-=price*v;lots+=v;let row=document.createElement('li');row.textContent=b.textContent+' · '+qty+' × '+price+' ₽';document.querySelector('ol').prepend(row);statusLine.textContent='Учебная сделка выполнена';draw()})
+</script></html>

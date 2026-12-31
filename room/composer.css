@@ -1,0 +1,16 @@
+.mentions{position:absolute;left:2px;bottom:calc(100% + 9px);width:min(380px,94%);background:#171f2cfa;border:1px solid #42536a;box-shadow:0 12px 40px #06091199;border-radius:15px;z-index:20;padding:7px;max-height:47vh;overflow:auto}
+.mentions small{display:block;color:#a6bad1;padding:6px 9px;font-size:12px}
+.mentions button{display:grid;grid-template-columns:30px minmax(70px,auto) 1fr;width:100%;align-items:center;text-align:left;gap:12px;background:none;border:1px solid transparent;padding:4px 8px;line-height:1.3}
+.mentions button svg{height:28px;width:28px}
+.mentions button span{font-size:12px;text-align:right;color:#c5d6e8}
+.mentions [aria-selected=true]{background:#263b41;border-color:#45796b;color:#adf7db}
+.mentions .mentionFoot{white-space:pre;color:#91a7bb;font-size:11px}
+.filmSettings,.filmLine{display:flex;align-items:center;gap:7px;margin:6px 0}
+.filmSettings select{min-width:0;flex:auto;font-size:12px;padding:7px 4px}
+.filmLine button{padding:9px 7px;font:12px ui-monospace,monospace;color:#abbbcf}
+.filmLine button[aria-current=true]{border-color:#5da78c;background:#21483f;color:#bcffe9}
+.filmLine textarea{flex:1;background:#141e2b;border:1px solid #394758;border-radius:9px;resize:vertical;font:13px/1.35 -apple-system,system-ui;padding:7px;min-height:53px;color:#e8f1fc}
+.filmLine textarea:focus{border-color:#6bcdb0;outline:none}
+.filmRows~#changes{min-height:68px;font-size:13px;margin:4px 0 9px}
+#split section:has(.filmRows){max-height:65vh;overflow:auto;padding-right:6px}
+@media(max-width:780px){#split section:has(.filmRows){max-height:none}}

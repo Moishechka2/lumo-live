@@ -1,0 +1,62 @@
+.roomSpace .roomControls .roomObserve{width:auto;padding:0 10px;display:flex;gap:6px;align-items:center;font:550 12px system-ui}
+.roomObserve svg{width:16px;height:16px}
+.roomSpace .roomControls .roomObserve[aria-pressed=true]{color:#a6f6d5;background:#204843}
+.roomSpace .workLens{position:absolute;z-index:5;left:15px;top:15px;width:clamp(290px,35%,390px);max-width:calc(100% - 30px);max-height:calc(100% - 30px);display:flex;flex-direction:column;overflow:hidden;padding:0;border:1px solid #ffffff35;background:linear-gradient(145deg,#172231f7,#0d1624f7);color:#eaf1f9;border-radius:18px;box-shadow:0 16px 42px #050b1844;backdrop-filter:blur(19px);font:13px/1.45 -apple-system,system-ui;text-align:left}
+.workLens[hidden],.workLens [hidden]{display:none!important}
+.workLens *{box-sizing:border-box}
+.workLens .lensHeader,.workLens .lensStatus,.workLens .lensActions,.workLens .lensSheet,.workLens .lensPaths,.workLens .lensShots{display:flex;gap:8px;align-items:center}
+.workLens .lensHeader{padding:14px 15px 11px;gap:11px;border-bottom:1px solid #dde7ff16}
+.lensPortrait,.lensPortrait svg{width:40px;height:40px}
+.lensLabel{flex:1;min-width:0}
+.workLens .lensDetach{display:grid;place-items:center;min-width:32px;height:32px;padding:0;border-radius:9px;color:var(--worker);background:#edfaff0c}
+.workLens .lensDetach:hover,.workLens .lensDetach:focus-visible{background:#edfaff1b;border-color:var(--worker)}
+.lensLabel strong,.lensLabel span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lensLabel strong{font-size:16px;letter-spacing:-.3px}
+.lensLabel span,.lensPaths small,.lensStatus time,.lensSheet small{color:#b4c5d6;font-size:12px}
+.workLens button{border:1px solid #d5eeff24;box-shadow:none;background:#d3dfff09;border-radius:8px;color:#dce6f6;padding:6px 9px;font:550 12px/1.3 system-ui;text-align:center;cursor:pointer;width:auto}
+.workLens button:hover,.workLens button:focus-visible{background:#ffffff1a;color:white}
+.workLens .lensExit{width:28px;height:28px;border:none;font-size:19px;padding:0;color:#d6e0e9;border-radius:50%}
+.lensBody{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 15px 14px;scrollbar-width:thin}
+.workLens .lensStatus{margin-top:14px;align-items:baseline;color:#c5d8fa}
+.lensStatus i{display:block;flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.lensStatus.live{color:#92f2c6}.lensStatus.alert{color:#ffd590}
+.lensStatus time{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.workLens .lensBrief{font-size:13px;line-height:1.55;color:#c6d6e6;white-space:pre-line;overflow-wrap:anywhere;margin:8px 0 0}
+.workLens .lensPage{border:1px solid #94b5cd27;border-radius:12px;margin:12px 0 0;background:#0b131e;overflow:hidden}
+.lensSheet{padding:7px 10px;border-bottom:1px solid #dce8f514;justify-content:space-between}
+.lensSheet small:last-child{color:var(--worker)}
+.lensOutput{padding:12px;max-height:21vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#ebf1fa;scrollbar-width:thin}
+.lensCaret{display:inline-block;height:1.16em;width:2px;margin:0 2px;background:var(--worker);vertical-align:text-bottom}
+.workLens .lensPaths{flex-wrap:wrap;gap:5px;margin-top:12px}
+.lensPaths small{margin-right:3px}
+.workLens .lensPaths button{border-radius:8px;padding:4px 7px;background-color:#83bfc218}
+.workLens .lensPaths button:hover{border-color:var(--worker);background-color:#83bfc22a}
+.workLens .lensActions{padding:11px 15px;border-top:1px solid #dce8f516;flex-wrap:wrap}
+.workLens .lensMain{background:#9befcf;color:#112620}
+.workLens .lensMain:hover{background:#c0ffe8;color:#14251e}
+.workLens .lensAlt{margin-left:auto}
+.workLens .lensShots{margin:12px 0 6px;gap:5px;flex-wrap:wrap}
+.workLens .lensShots button{padding:4px 8px}
+.workLens .lensShots button[aria-pressed=true]{background:#365653;border-color:#85cebf77;color:#d9fff6}
+.workLens .lensView{background:#080e17;border:0;border-radius:10px;overflow:hidden;padding:0;width:100%;display:flex;justify-content:center;cursor:zoom-in}
+.lensFrame{width:100%;aspect-ratio:1280/760;display:block;position:relative}
+.lensFrame.lensMobile{width:min(55%,124px);aspect-ratio:390/844}
+.lensFrame img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lensFrame .lensMarker{position:absolute;transform:translate(-2px,-2px);pointer-events:none;color:var(--worker)}
+.lensFrame .lensMarker svg{width:23px;height:25px;filter:drop-shadow(0 1px 3px #0006)}
+.workLens .lensEvidence{margin:7px 0 1px;color:#bbcadc;overflow-wrap:anywhere;font-size:12px}
+.roomSpace .workLens.lensMax{width:min(780px,94%);max-height:calc(100% - 24px);top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2000px #080f1ab0;background:#131d2b;z-index:8}
+.workLens.lensMax .lensOutput{max-height:none;overflow:visible;font-size:15px}
+.workLens.lensMax .lensFrame.lensMobile{width:min(55%,238px)}
+.workLens.lensMax .lensView{cursor:zoom-out}
+@container(max-width:735px){
+ .roomSpace .workLens:not(.lensMax){top:auto;bottom:10px;left:10px;width:min(315px,88%);max-height:calc(100% - 75px)}
+ .workLens .lensHeader{padding:8px 11px}
+ .workLens .lensActions{padding:8px 10px}
+ .lensPortrait,.lensPortrait svg{width:32px;height:32px}
+ .roomSpace .roomObserve span{display:none}
+}
+
+.roomSpace .roomControls .roomObserve[hidden]{display:none}
+
+.roomSpace .roomOrbit[hidden]{display:none}

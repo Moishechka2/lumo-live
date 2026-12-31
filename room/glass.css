@@ -1,0 +1,317 @@
+/* WebKit and browser surfaces. The WebGL canvas and the containing block
+   of #floor must stay unfiltered so the zoomed office still owns the viewport. */
+body.liquidLive {
+  color-scheme:dark;
+  --accent:#97efd4;--muted:#b3c2d8;--edge:#e0eaff22;--bg:#181f2c;
+  --shell:linear-gradient(145deg,#e4ffff18,transparent 58%,#d1daff09),#111a2b9c;
+  --flyout:linear-gradient(124deg,#749baf24,transparent 48%,#9475bf1a),#101928df;
+  --pane:linear-gradient(to bottom,#ffffff16,#e7eeff07),#d6ecff07;
+  --well:#060e1a61;
+  --shine:inset 0 1px 0 #ffffff25,inset 0 -1px 0 #dce8ff0a;
+  --depth:var(--shine),0 1px 3px #0508182b,0 12px 33px -11px #03071b57;
+  --active:linear-gradient(135deg,#afffe635,#88edd421),#17363882;
+  --frost:blur(25px) saturate(155%);
+  --ease:cubic-bezier(.22,.75,.22,1);
+  min-height:100dvh;color:#f5f8ff;
+  background:radial-gradient(ellipse at 2% 2%,#235f5c99,transparent 43%),
+    radial-gradient(ellipse at 105% 37%,#594e96b0,transparent 49%),
+    radial-gradient(ellipse at 30% 116%,#20477a9c,transparent 54%),
+    linear-gradient(155deg,#0d1a26,#111327 52%,#0a111f) fixed;
+  background-attachment:fixed;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  accent-color:var(--accent);caret-color:var(--accent)
+}
+body.liquidLive:has(.roomSpace.evening) {
+  background:radial-gradient(ellipse at 23% 13%,#1d334f,transparent 58%),
+    radial-gradient(ellipse at 89% 103%,#52395c,transparent 55%),#0a0c1a fixed;
+  background-attachment:fixed
+}
+.liquidLive ::selection{color:white;background:#497b84}
+.liquidLive :where(button,select,a,input,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid #aeffe7;outline-offset:2px
+}
+.liquidLive :is(button,a,select){
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .17s,border-color .17s,color .17s,box-shadow .22s,scale .25s var(--ease)
+}
+.liquidLive :where(.line,header,footer,dialog,.workLens,.panel>nav,.staffPerson) :is(button,a,select):not(.primary,.flat,.clip,.staffInvite) {
+  border-radius:30px;border-color:var(--edge);background:var(--pane);box-shadow:var(--shine)
+}
+.liquidLive :where(header,footer) button.flat {color:#dae4f6;border-radius:26px}
+.liquidLive :is(button,a).primary,.liquidLive #staffRail button.staffInvite.primary,
+.liquidLive .workLens button.lensMain {
+  background:linear-gradient(163deg,#b9ffe5,#87e6cc 53%,#71dec5);color:#08241f;
+  border-radius:30px;box-shadow:inset 0 1px 1px #effffdc9,inset 0 -1px 2px #007b6b68,0 4px 16px -5px #5ce4c65e;
+  letter-spacing:-.15px
+}
+.liquidLive :is(button,a).primary:not(:disabled):hover,.liquidLive .workLens button.lensMain:enabled:hover{background:linear-gradient(160deg,#d9fff0,#90f2d9)}
+.liquidLive :where(header,footer,.line,dialog,.panel>nav,.staffPerson) :is(button,a,select):not(.primary):enabled:hover,
+.liquidLive a:not(.primary):hover{background-color:#e2eeff1a;border-color:#e7f7ff47}
+.liquidLive :is(a,button):not(:disabled,.item,.staffUnit,.staffMember,.roomBadge,.roomZone,#links):active {scale:.962}
+.liquidLive header{
+  background:linear-gradient(to bottom,#efffff0a,transparent),#07142529;
+  border-bottom-color:#b3d5ff19;padding-inline:1.75vw;gap:4px
+}
+.liquidLive header h1 {margin-inline:8px 7px;letter-spacing:-.82px}
+.liquidLive header button{display:inline-flex;align-items:center;gap:6px;line-height:1.42;font-size:13px;font-weight:510}
+.liquidLive header button svg{width:17px;height:17px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.liquidLive header #hardware{margin-right:12px;color:#b9c8dd}
+.liquidLive #online.ok {font-weight:500;letter-spacing:.02px;font-size:12px}
+.liquidLive #online.ok::first-letter{font-size:10px;text-shadow:0 0 8px #4deecf99}
+.liquidLive .line{padding-inline:6px}
+.liquidLive #task{font-weight:610;letter-spacing:-.35px}
+.liquidLive .line.free #task:after{content:"⌘ ⌘   Вызвать чёлку";display:inline-block;font:500 12px -apple-system,system-ui;color:#bdcfe3;margin-left:12px;letter-spacing:0;vertical-align:2px}
+.liquidLive #state.ok{font-weight:550;font-size:13px}
+.liquidLive .line #count:empty{display:none}
+.liquidLive :is(.panel,form,dialog),body.liquidLive.wholeOffice #staffRail,
+body.liquidLive:has(#roomSpace:not([hidden])) .stage>.panel.canvas{
+  background:var(--shell);border-radius:23px;border-color:var(--edge);box-shadow:var(--depth)
+}
+.liquidLive :is(form,dialog,.mentions),.liquidLive .roomSpace :is(.roomControls,.workLens),
+.liquidLive.wholeOffice #staffRail {
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)
+}
+.liquidLive .panel>nav,body.liquidLive.wholeOffice .canvas>nav{
+  border-color:#cfe9ff1a;background:linear-gradient(116deg,#bde7ff0c,#3951800e);
+  padding-inline:15px 9px
+}
+.liquidLive .canvas>nav{gap:4px}
+.liquidLive .canvas>nav button{
+  font-weight:550;color:#dbe5f5;padding:6px 11px;border-color:transparent;
+  border-radius:22px;box-shadow:none;background:transparent
+}
+.liquidLive .canvas>nav :is(#campusTab,#floorTab,#windows):disabled,
+.liquidLive #connectLead[aria-pressed=true],.liquidLive #staffRail .staffAdd,
+.liquidLive .roomControls button[aria-pressed=true],.liquidLive .mentions [aria-selected=true]{
+  background:var(--active);border-color:#a6f7e532;color:#baffea;box-shadow:var(--shine);opacity:1
+}
+.liquidLive #screen{background:radial-gradient(ellipse at 50% 70%,#1f334427,#04102447)}
+.liquidLive #floor{background:transparent}
+.liquidLive #roomSpace{
+  background:radial-gradient(ellipse at 8% 12%,#91ffef2e,transparent 55%),
+    radial-gradient(ellipse at 83% 88%,#ad9cff35,transparent 62%),linear-gradient(140deg,#1c3b4eb3,#182337cb)
+}
+.liquidLive #roomSpace.evening{
+  background:radial-gradient(ellipse at 60% 48%,#523654,transparent 70%),linear-gradient(145deg,#152037,#0c1024)
+}
+.liquidLive #floor.roomWide{background:#101927}
+.liquidLive .roomSpace .roomControls{
+  border-radius:26px;box-shadow:var(--depth);background:linear-gradient(160deg,#e8fbff14,transparent),#0f182bb8;
+  border-color:#f1f8ff3b
+}
+.liquidLive .roomControls .roomTool {border-radius:32px}
+.liquidLive .roomControls .roomTool:hover{background:#fdffff22}
+.liquidLive .roomSpace button.roomZone {
+  background:linear-gradient(173deg,#ffffff1a,#ffffff06),#0e162aeb;
+  border-top-color:#ffffff72;border-radius:20px;box-shadow:var(--shine),0 5px 13px #050e2645;
+  -webkit-backdrop-filter:blur(11px) saturate(150%);backdrop-filter:blur(11px) saturate(150%)
+}
+.liquidLive .roomZone span {border-radius:20px;background:#dce7ff18}
+.liquidLive .roomZone i {box-shadow:0 0 10px var(--zone)}
+.liquidLive .roomSpace button.roomZone:is(:hover,:focus-visible){border-color:var(--zone);background-color:#10172b;scale:1.035}
+.liquidLive .roomSpace button.roomBadge,.liquidLive .roomSpace button.roomVacancy{border-radius:30px;box-shadow:var(--shine),0 2px 6px #0910285e}
+.liquidLive #links,.liquidLive .staffEngines{background:#0612263d;color:#e3ecff;border-top-color:var(--edge)}
+.liquidLive #links:disabled{opacity:1}
+.liquidLive #links:enabled:hover{background:#93dbff15}
+.liquidLive .roomSpace .workLens,.liquidLive .mentions{
+  background:var(--flyout);border-radius:21px;box-shadow:var(--depth);border-color:#e8f4ff3b
+}
+.liquidLive .workLens :is(.lensPage,.lensSheet,.lensPaths){border-radius:14px}
+.liquidLive .roomSpace .workLens.lensMax{box-shadow:0 0 0 2000px #080f1ab0,var(--depth)}
+.liquidLive #staffRail .staffPerson button.staffInvite:not(.primary){
+  background:var(--active);color:#afffe5;border-radius:22px;border-color:#acffe532;box-shadow:var(--shine)
+}
+.liquidLive #staffRail .staffHeading h3{letter-spacing:-.35px}
+.liquidLive .staffCount{color:#d8e6ff;background:#e4ecff18;border-radius:18px;padding:3px 7px}
+.liquidLive #staffRail :is(.staffAdd,.staffBack){border-radius:50%}
+.liquidLive #staffRail .staffSearch,.liquidLive #staffRail .staffTabs,.liquidLive #sourceShelf .libraryKinds,.liquidLive #editMode{
+  border-radius:22px;background:var(--well);border-color:var(--edge);
+  box-shadow:inset 0 1px 4px #01061332,0 1px 0 #ffffff12
+}
+.liquidLive .staffSearch{padding-inline:12px;color:#c0cfe4}
+.liquidLive .staffSearch input::placeholder,.liquidLive textarea::placeholder{color:var(--muted);opacity:1}
+.liquidLive #staffRail .staffSearch:focus-within{border-color:var(--accent)}
+.liquidLive #staffRail .staffSearch input:focus-visible,.liquidLive form #input:focus-visible{outline:none}
+.liquidLive #staffRail .staffTabs button,.liquidLive #editMode button,.liquidLive #sourceShelf .libraryKinds button{
+  border-radius:20px;color:#c4cfe4;box-shadow:none
+}
+.liquidLive #staffRail .staffTabs button[aria-pressed=true],.liquidLive #sourceShelf .libraryKinds button[aria-pressed=true],
+.liquidLive #editMode button[aria-pressed=true],.liquidLive #deviceBar button[aria-pressed=true]{
+  color:white;background:linear-gradient(162deg,#e6f4ff39,#d1dbff22);
+  box-shadow:var(--shine),0 2px 5px #070d2138
+}
+.liquidLive #staffRail :is(.staffMember,.staffUnit) {border-radius:16px}
+.liquidLive #staffRail :is(.staffMember,.staffUnit):is(:hover,:focus-visible) {
+  background:#e8eaff13;border-color:#cdefff19;box-shadow:var(--shine)
+}
+.liquidLive .staffArrow {transition:translate .24s var(--ease);color:#c3d0ea}
+.liquidLive .staffUnit:hover .staffArrow{translate:2px 0}
+.liquidLive #staffRail .staffUnit::before{box-shadow:0 0 12px color-mix(in srgb,var(--swatch) 48%,transparent)}
+.liquidLive .staffFaces .staffFace{box-shadow:0 0 0 1.4px #1f2c42}
+.liquidLive #staffRail :is(.staffChecks,.staffProposed,.staffRunning){background-color:#111a2e77;border-radius:15px}
+.liquidLive .staffEngines{border-radius:0 0 22px 22px}
+.liquidLive .staffText small:not(.staffCustom,.staffActive,.staffFit),.liquidLive .staffFaces i{color:#bfcee6}
+
+/* Preserve unfocused drafts, suggestions and popovers over a scrolling office. */
+.liquidLive form {
+  overflow:visible;z-index:5;border-radius:26px;
+  background:linear-gradient(112deg,#41657159,#2f46634a 45%,#634d8652),#0f1829db;
+  border-color:#f1f8ff38;box-shadow:var(--depth),0 -7px 40px -17px #0911289c;
+  transition:border-color .22s,box-shadow .24s
+}
+.liquidLive form:focus-within{
+  border-color:#b9ffea8c;box-shadow:var(--depth),0 0 0 3px #8df9d915
+}
+.liquidLive form #input{display:block;padding:4px 7px;line-height:1.55;border-radius:13px;font-size:15px;max-height:28dvh;margin-bottom:4px}
+.liquidLive form #memory{padding:7px 10px;background:var(--well);border-radius:11px;margin:6px 0}
+.liquidLive form footer{gap:6px}
+.liquidLive form footer #mode{color:#d9e7fa;font-weight:550}
+.liquidLive #guess,.liquidLive .mentions button{border-radius:16px}
+.liquidLive #guess:not([data-warn=true]){background:linear-gradient(135deg,#d9bcff22,#a3b8fb1a);border-color:#eddbff22}
+.liquidLive #chosen button{background:var(--active);border-radius:30px}
+.liquidLive #hint {padding-inline-start:6px}
+.liquidLive #notice,.liquidLive #error{overflow-wrap:anywhere}
+.liquidLive form #go {min-width:115px;padding-block:9px}
+.liquidLive .windows article,.liquidLive #desks button.desk:not(.live),.liquidLive #compareGrid section{
+  border-radius:17px;background:var(--well);box-shadow:var(--shine)
+}
+.liquidLive .windows article h3{background:#243148ed}
+.liquidLive #desks button.desk{border-radius:17px}
+.liquidLive .lane,.liquidLive .clip {border-radius:9px}
+.liquidLive :is(.roster,.log,.tracks){background:#0711241a}
+.liquidLive .roster button:hover,.liquidLive #desks button.desk:not(.live):hover{background:#d7eaff14}
+.liquidLive dialog,.liquidLive dialog.person,.liquidLive #sourceShelf,
+.liquidLive #training,.liquidLive #inviteStaff,.liquidLive #archiveViewer {
+  background:var(--flyout);border-radius:25px;border-color:#ebf9ff42;
+  box-shadow:var(--shine),0 24px 80px #04061661
+}
+.liquidLive dialog h2{letter-spacing:-.4px}
+.liquidLive dialog::backdrop,.liquidLive #archiveViewer::backdrop{
+  background:#03091b78;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)
+}
+.liquidLive dialog.person::backdrop {background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.liquidLive dialog :is(input:not([type=checkbox],[type=range],[type=radio]),textarea,select),
+.liquidLive :is(#inviteStaff,#training,#staffNotes,#editor,#versions) :is(input:not([type=checkbox],[type=range],[type=radio]),textarea,select),
+.liquidLive dialog #query {
+  background-color:var(--well);border-radius:13px;border:1px solid var(--edge);
+  box-shadow:inset 0 2px 6px #0a162730,0 1px #ffffff12
+}
+.liquidLive dialog :is(input,textarea,select):focus-visible{outline:2px solid #aff6e6;outline-offset:1px}
+.liquidLive dialog :is(.item,.examplesGrid button),.liquidLive #list>article.pending,
+.liquidLive dialog #branch,.liquidLive dialog #rejectedPanel article,.liquidLive #lessonFiles a {
+  border-color:var(--edge);background:var(--pane);border-radius:16px;box-shadow:var(--shine)
+}
+.liquidLive .line{flex-wrap:wrap}
+.liquidLive .line>.grow{flex:1 1 270px}
+.liquidLive dialog .examplesGrid button:hover,.liquidLive dialog button.item:hover,.liquidLive #lessonFiles a:hover {
+  background-color:#c3eaff17;border-color:#bbe4ff49
+}
+.liquidLive #libraryItems a {border-radius:4px;box-shadow:none}
+.liquidLive #libraryItems h3 {color:#f3f6ff}
+.liquidLive #libraryItems article:last-child {border-bottom:0}
+.liquidLive #libraryItems .examplePattern{filter:drop-shadow(0 3px 6px #050b1e33)}
+.liquidLive #visual,.liquidLive #branch,.liquidLive #historyItems .entry a {border-radius:14px}
+@keyframes glassEnter{from{opacity:.01;transform:translateY(7px) scale(.986)}to{opacity:1;transform:none}}
+@keyframes glassFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference) {
+  .liquidLive dialog[open],.liquidLive #mentionList:not([hidden]),.liquidLive .workLens:not([hidden],.lensMax){
+    animation:glassEnter .24s var(--ease)
+  }
+  .liquidLive dialog[open]::backdrop,.liquidLive #staffRail .staffBio,.liquidLive #guess:not([hidden]){
+    animation:glassFade .18s ease-out
+  }
+}
+@media(max-width:1110px) {
+  .liquidLive header #hardware {display:none}
+  .liquidLive .canvas>nav button {padding:5px 7px}
+}
+@media(max-width:920px) {
+  .liquidLive header h1 {margin-inline:2px}
+  .liquidLive header #online,.liquidLive header #hardware {display:none}
+  .liquidLive header {gap:5px}
+}
+@media(max-width:850px) {
+  body.liquidLive.wholeOffice:has(#roomSpace:not([hidden])) .stage>.panel.canvas{height:clamp(335px,59vw,475px)}
+  .liquidLive .panel.canvas>nav,body.liquidLive.wholeOffice .canvas>nav{padding-inline:3px}
+  .liquidLive .canvas>nav button {padding:5px}
+  .liquidLive form{padding:7px 10px;border-radius:22px}
+  .liquidLive .line {padding-inline:2px;gap:7px}
+  .liquidLive .line.free #task:after{font-size:11px}
+}
+@media(max-width:650px) {
+  .liquidLive .line>.grow{flex-basis:100%}
+  .liquidLive header :is(#profiles,#office,#history) svg{display:none}
+  .liquidLive #staffRail .staffSearch{padding-inline:7px}
+  .liquidLive footer :is(select,button){padding-inline:9px}
+  .liquidLive .line :is(button,a){padding:8px 11px;font-size:13px}
+  .liquidLive :is(.panel,dialog),body.liquidLive.wholeOffice #staffRail,body.liquidLive:has(#roomSpace:not([hidden])) .stage>.panel.canvas{border-radius:18px}
+}
+@media(max-width:510px) {
+  .liquidLive header{gap:2px;height:44px}
+  .liquidLive header button{font-size:12px}
+  .liquidLive .canvas>nav button{padding:4px}
+  .liquidLive form #input{font-size:14px}
+  .liquidLive form footer{gap:4px}
+  .liquidLive form footer :is(button,select){font-size:12px;padding:7px 8px}
+  .liquidLive form #go{min-width:auto;padding:8px 10px}
+  .liquidLive .line.free #task:after{letter-spacing:-.14px;margin-left:8px}
+}
+@media(max-width:410px){
+  .liquidLive header #history,.liquidLive header #office,.liquidLive header #profiles{font-size:11px}
+  .liquidLive .canvas>nav button{font-size:10px;padding-inline:3px}
+  .liquidLive header:has(#queue:not([hidden])) {flex-wrap:wrap;height:auto;min-height:44px;padding-block:5px}
+  .liquidLive .line.free #task:after{content:"⌘ ⌘   Чёлка"}
+}
+@media(prefers-reduced-motion:reduce) {
+  .liquidLive *,.liquidLive *::after,.liquidLive *::before {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .liquidLive :is(button,a):is(:active,:hover,:focus-visible){scale:1!important;translate:none!important}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  body.liquidLive,body.liquidLive:has(.roomSpace.evening){
+    --shell:#192236;--flyout:#151e30;--well:#0b1524;--pane:#29354a;--active:#185447;
+    --edge:#586779;--muted:#dbe5f5;--frost:none;--shine:0 0 0 transparent;--depth:none;
+    background:#0b1120
+  }
+  .liquidLive form,.liquidLive .roomSpace .roomControls,.liquidLive .roomSpace button.roomZone,
+  .liquidLive .roomSpace button.roomBadge:not(.isQuestion,.isSuggested),.liquidLive .roomSpace .workLens{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:#142136;border-color:#8399b2
+  }
+  .liquidLive form:focus-within{border-color:var(--accent)}
+  .liquidLive dialog::backdrop,.liquidLive #archiveViewer::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* Состав команды и передача результата */
+body.liquidLive #capacityView{width:min(820px,94vw);max-width:94vw;max-height:90vh;padding:clamp(14px,2.4vw,27px);overflow:auto}
+#capacityView h2{margin:0;font:650 clamp(20px,3vw,26px)/1.2 -apple-system,system-ui}
+#capacityView h3{margin:0 0 6px;font-size:16px}
+#capacityView .loadline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-block:16px}
+#capacityView #staffLoad{font-size:15px;flex:1 1 190px}
+#capacityView .findSkills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#capacityView .findSkills input{box-sizing:border-box;min-width:0;width:100%;flex:1 1 190px;font-size:15px;min-height:40px;padding:10px 12px}
+#capacityView .findSkills button[aria-pressed=true]{color:#102d29;background:var(--accent)}
+#capacityView #staffSkills{margin:8px 0;overflow-wrap:anywhere}
+#staffSkills .specialist{display:grid;grid-template-columns:42px minmax(0,1fr) max-content;gap:8px 13px;border-top:1px solid var(--edge);padding:16px 3px;align-items:start}
+#staffSkills .specialist .face{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#d9eaff12}
+#staffSkills .specialist .face svg{width:34px;height:34px}
+#staffSkills .specialist small{display:block;color:var(--muted);font:500 13px/1.5 -apple-system,system-ui;white-space:normal}
+#staffSkills .specialist .jobNow{color:var(--accent);line-height:1.55;font-size:14px}
+#staffSkills .specialist p{margin:7px 0 4px;line-height:1.45;font-size:14px}
+#staffSkills .countJobs{font:500 12px/1.55 -apple-system,system-ui;text-align:right;color:var(--muted)}
+#capacityView #localKit{border-radius:16px;padding:13px 15px;margin-bottom:14px;background:#9fc8ff12}
+#capacityView summary,#handover summary{cursor:pointer;line-height:1.4;font-weight:600}
+#localKit p,#handover p{font-size:14px;line-height:1.5;margin:9px 0}
+#modelStatus{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:14px}
+#modelStatus p{margin:2px 0}
+#modelStatus small{display:block;line-height:1.5;color:var(--muted)}
+#handover{border-top:1px solid var(--edge);padding:12px 0 3px;overflow-wrap:anywhere}
+#handover summary{color:var(--accent)}
+#handover[data-kind=return] summary{color:#ffd0a1}
+.workLens .lensGoal{margin:0 0 9px;border-left:2px solid var(--worker);padding:2px 8px;line-height:1.45;font-size:13px;color:var(--muted)}
+@media(max-width:540px){
+ #staffSkills .specialist{grid-template-columns:34px minmax(0,1fr);column-gap:10px}
+ #staffSkills .countJobs{grid-column:2;text-align:left}
+ #modelStatus{grid-template-columns:1fr}
+ #capacityView #refreshSkills{flex:1}
+ #capacityView .row{flex-wrap:wrap}
+}

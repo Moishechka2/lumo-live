@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru" data-theme="$theme">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fbf4df;--ink:#221c50;--back:#5141bf;--tint:#7666d8;--edge:#352792;--accent:#ffd45e}
+[data-theme=лагуна]{--paper:#e4f6ed;--ink:#063545;--back:#007285;--tint:#218c9c;--edge:#004859;--accent:#ffe480}
+[data-theme=песок]{--paper:#ffefda;--ink:#4a1f2c;--back:#b43e33;--tint:#d15e41;--edge:#90212b;--accent:#ffda8b}
+[data-theme=лес]{--paper:#eff6db;--ink:#153828;--back:#23674d;--tint:#398365;--edge:#10402d;--accent:#cbf977}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui}
+main{width:min(92vw,990px);margin:auto;min-height:100svh;display:grid;grid-template-columns:1fr 1.65fr;gap:6%;align-items:center;padding:32px 0}
+header{min-width:0}h1{font-size:clamp(38px,5vw,73px);line-height:1;letter-spacing:-.06em;overflow-wrap:anywhere;margin:22px 0}
+p{max-width:29ch;margin:16px 0;font-size:17px}
+#progress{display:flex;gap:7px;margin:26px 0 10px}
+#progress i{height:7px;border-radius:4px;width:25px;background:var(--ink);opacity:.16}#progress i.found{opacity:1}
+#status{font-size:15px;min-height:24px;font-variant-numeric:tabular-nums}
+button{color:inherit;cursor:pointer;font:inherit;touch-action:manipulation;border:0}
+#reset{margin-top:24px;padding:13px 20px;background:var(--ink);color:var(--paper);border-radius:40px;font-weight:650}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,15px)}
+.tile{aspect-ratio:1;position:relative;background:var(--back);border-radius:14%;box-shadow:0 4px var(--edge);padding:0;display:grid;place-items:center;transition:transform .16s}
+.tile:before,.tile:after{content:'';position:absolute;inset:23%;border-radius:29%;background:var(--tint);transform:rotate(45deg)}
+.tile:after{inset:39%;background:var(--paper);border-radius:50%}
+.tile.open{background:#fff;box-shadow:0 4px #0002,inset 0 0 0 2px var(--ink)}
+.tile.open:before,.tile.open:after{display:none}
+.tile.matched{background:var(--accent);box-shadow:0 4px #0002;cursor:default}
+.tile svg{width:68%;height:68%}
+.tile:focus-visible,#reset:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media(hover:hover){.tile:not(.open):hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+@media(max-width:720px){main{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:25px;width:min(92vw,480px)}header{position:relative}h1{font-size:40px;margin:0 0 14px}p{font-size:15px;margin:10px 0;max-width:none}#progress{margin:20px 0 8px;max-width:52%}#reset{position:absolute;bottom:0;right:0;font-size:14px;padding:10px 14px}.mark{display:none}#status{font-size:13px}}
+</style>
+<main>
+<header>
+<svg class="mark" width="72" height="48" viewBox="0 0 72 48" aria-hidden="true"><rect x="7" y="7" width="34" height="38" rx="7" fill="var(--back)" transform="rotate(-12 24 26)"/><rect x="30" y="3" width="34" height="38" rx="7" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.5" transform="rotate(13 47 22)"/><circle cx="47" cy="22" r="8" fill="var(--ink)"/></svg>
+<h1>$title</h1>
+<p>Открывайте по две карточки. Найдите все пары за минимум ходов.</p>
+<div id="progress" aria-hidden="true"></div>
+<div id="status" role="status"></div>
+<button id="reset">Новая игра ↻</button>
+</header>
+<section id="board" aria-label="Игровое поле"></section>
+</main>
+<script>
+const icons=[
+ ['Солнце','#eb572f','M50 3 62 25 86 14 76 39 98 50 76 62 86 86 62 76 50 98 38 76 14 86 24 62 2 50 24 38 14 14 38 25Z'],
+ ['Луна','#4334b0','M67 9A43 43 0 1 0 92 65A34 34 0 0 1 67 9Z'],
+ ['Ель','#006c50','M50 4 17 45H32L7 78H41V96H59V78H93L68 45H83Z'],
+ ['Сердце','#cf285e','M50 91C33 75 4 59 4 34 4 6 36 2 50 24 64 2 96 6 96 34 96 59 67 75 50 91Z'],
+ ['Капля','#0078b8','M50 3C32 26 15 44 15 60A35 35 0 0 0 85 60C85 44 68 26 50 3Z'],
+ ['Цветок','#8c39b0','M50 25C55 -6 99 10 76 39 111 42 94 87 65 72 80 101 21 101 35 72 6 87 -11 42 24 39 1 10 45 -6 50 25Z'],
+ ['Молния','#bd520d','M48 4H86L58 41H84L23 98 43 57H15Z'],
+ ['Бант','#11295e','M50 40 95 8V92L50 60 5 92V8Z']
+]
+const count=$pairs, board=document.querySelector('#board'),statusBox=document.querySelector('#status'),progress=document.querySelector('#progress')
+let first,locked,timer,moves,found
+function update(){
+ statusBox.textContent=(found===count?'Победа!':'Пары '+found+' / '+count)+' · Ходы '+moves
+ Array.from(progress.children).forEach((el,i)=>el.classList.toggle('found',i<found))
+}
+function newGame(){
+ clearTimeout(timer);first=null;locked=false;moves=0;found=0
+ progress.replaceChildren(...Array.from({length:count},()=>document.createElement('i')))
+ board.replaceChildren()
+ const deck=Array.from({length:2*count},(_,i)=>i%count)
+ for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ deck.forEach((value,i)=>{
+  const tile=document.createElement('button')
+  function hide(){tile.className='tile';tile.replaceChildren();tile.ariaLabel='Карточка '+(i+1)}
+  hide()
+  tile.onclick=()=>{
+   if(locked||tile.classList.contains('open'))return
+   const [label,color,d]=icons[value]
+   tile.classList.add('open');tile.ariaLabel=label
+   tile.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100"><path fill="'+color+'" d="'+d+'"/></svg>'
+   if(!first){first={value,tile,hide};return}
+   moves++
+   const other=first;first=null
+   if(value===other.value){
+    found++
+    for(const button of [tile,other.tile]){button.classList.add('matched');button.disabled=true}
+   }else{
+    locked=true
+    timer=setTimeout(()=>{other.hide();hide();locked=false},680)
+   }
+   update()
+  }
+  board.append(tile)
+ })
+ update()
+}
+document.querySelector('#reset').onclick=newGame
+newGame()
+</script></html>

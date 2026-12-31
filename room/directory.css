@@ -1,0 +1,165 @@
+/* A single large workspace. The staff rail stays interactive while the camera moves. */
+#staffRail {display:none}
+body.wholeOffice {--rail:clamp(238px,20vw,298px);--board:max(420px,calc(100dvh - var(--officeTop,124px) - var(--officeBar,98px) - 25px))}
+body.wholeOffice .stage {grid-template-columns:minmax(0,1fr) var(--rail);gap:12px}
+body.wholeOffice .stage>.team,body.wholeOffice .stage>.journal{display:none}
+body.wholeOffice .stage>.panel,body.wholeOffice:has(#roomSpace:not([hidden])) .stage>.panel{height:var(--board)}
+body.wholeOffice .canvas{display:flex;flex-direction:column;background:#141e2d;border-color:#303a49}
+body.wholeOffice .canvas>nav{min-height:44px;background:#17202d}
+body.wholeOffice #screen{height:auto;flex:1}
+body.wholeOffice #desks{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));grid-auto-rows:130px}
+body.wholeOffice #desks .desk{border-color:var(--ink,#324354)}
+body.wholeOffice .timeline{margin-top:14px}
+body.wholeOffice form{z-index:5}
+body.wholeOffice #notice{max-height:68px;overflow:auto}
+body.wholeOffice #staffRail{display:flex;flex-flow:column;gap:11px;padding:14px 12px 0;background:linear-gradient(180deg,#172231,#121925);border-color:#303b4b}
+body.wholeOffice:has(.roomWide) #staffRail{visibility:hidden}
+.canvas>nav button{font-weight:500;transition:background .12s}
+.canvas>nav :is(#campusTab,#floorTab,#windows):disabled{background:#274840;color:#aff2db;border-color:#366055;opacity:1}
+#staffRail button{margin:0;white-space:normal}
+.staffHeading,.staffSearch,.staffTabs,.staffUnit,.staffMember,.staffFaces,.staffBio,.engineLine,.engineCaption,#chosen{display:flex;align-items:center}
+.staffHeading{gap:9px;padding-left:4px;min-height:30px}
+.staffHeading h3{font-size:16px;font-weight:620;letter-spacing:-.25px}
+.staffCount{color:#a7bacb;background:#283849;padding:2px 6px;font:12px ui-monospace,Menlo,monospace;border-radius:6px}
+#staffRail .staffAdd,#staffRail .staffBack{height:29px;width:29px;padding:0;line-height:24px;font-weight:400;font-size:21px;color:#b9fae4;background:#214037;border:1px solid #346353}
+#staffRail .staffAdd{margin-left:auto}
+#staffRail .staffBack{border:0;background:#293446;color:#c5d3e2}
+#staffRail .staffAdd:hover{background:#295a4c}
+.staffSearch {gap:6px;border-radius:9px;padding:3px 8px;color:#92a3b9;background:#101722;border:1px solid #303b4b}
+.staffSearch:focus-within{border-color:var(--accent)}
+.staffSearch input {border:none;outline:none;color:#f4f7ff;min-width:0;font:13px system-ui}
+.staffSearch svg{width:17px;height:17px;flex-shrink:0}
+.staffTabs{border-radius:8px;background:#101824;padding:3px;gap:2px}
+#staffRail .staffTabs button{flex:1;padding:5px 3px;border:0;border-radius:6px;font:500 12px system-ui;color:#b3c0d0;background:transparent}
+#staffRail .staffTabs button[aria-pressed=true]{color:white;background:#2c394b;box-shadow:0 2px 5px #0e162a50}
+.staffRows{min-height:0;overflow:auto;flex:1;margin:0 -4px;padding:0 3px 3px;outline-offset:-1px;scrollbar-width:thin}
+#staffRail .staffUnit,#staffRail .staffMember{width:100%;border:1px solid transparent;gap:9px;text-align:left;background:none;border-radius:9px;padding:8px;line-height:1.35;position:relative}
+#staffRail .staffUnit:hover,#staffRail .staffMember:hover{background:#1e2b3c;border-color:#3a4657}
+#staffRail .staffUnit::before{content:'';width:3px;border-radius:2px;height:34px;background:var(--swatch);opacity:.95}
+.staffText{flex:1;min-width:0;display:block}
+.staffText b{display:block;color:#ecf0f8;font:550 13px system-ui;overflow-wrap:anywhere}
+.staffText small{display:block;margin-top:3px;font:12px system-ui;color:#a6b6cc;overflow-wrap:anywhere}
+.staffText small.staffCustom {display:inline;margin-left:5px;color:var(--swatch);font-weight:bold}
+.staffText small.staffActive,.staffLive{color:#8ce5c5}
+.staffAsk{color:#ffd288}
+.staffFaces{margin-top:4px}
+.staffMember .staffFace{width:34px;height:34px;flex-shrink:0}
+.staffFaces .staffFace{width:21px;height:21px;background:#162030;box-shadow:0 0 0 1.5px #162030;border-radius:50%}
+.staffFaces .staffFace+.staffFace{margin-left:-4px}
+.staffFaces i{margin-left:7px;font:11px ui-monospace,Menlo,monospace;color:#9daec2}
+.staffArrow{color:#90a0b7;font:20px/1 system-ui}
+.staffMark {font:600 13px system-ui;color:#9fe9d0}
+.staffMark[data-state=off],.staffMark[data-state=on]{width:7px;height:7px;border-radius:100%;background:#405168}
+.staffMark[data-state=on]{background:#74e9b7;box-shadow:0 0 0 4px #80f3bc1c}
+.staffMark[data-state=ask] {color:#ffd58c;background:#533d20;border-radius:6px;padding:1px 5px}
+.staffBio{gap:10px}
+.staffBio strong{font:650 18px system-ui}
+.staffBio .staffFace{width:47px;height:47px}
+.staffBio small{display:block;margin-top:2px}
+.staffPerson{font-size:13px;overflow-wrap:anywhere;color:#d9e2ef;padding:5px 4px 12px}
+.staffPerson h3{margin:10px 0 4px;font-size:15px}
+.staffStatus,.staffSkill{color:var(--swatch)}
+.staffPerson h4{margin:14px 0 4px;font:500 11px system-ui;color:#98aec7}
+#staffRail .staffInvite{font:550 13px system-ui;margin:12px 0 0;width:100%;padding:9px;background:#a5eacf;border-color:#a5eacf;color:#0c2821}
+#staffRail .staffInvite:hover{background:#84e3c2}
+.staffHelp{display:block;margin-top:5px;font:11px system-ui;color:#98abc3}
+.staffFeed{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 system-ui;color:white;margin-top:10px}
+.staffTask,.staffEmpty{font:13px/1.42 system-ui;color:#c1cfe0;padding:6px 6px 13px;overflow-wrap:anywhere}
+.staffEngines:empty{display:none}
+.staffEngines{margin:0 -12px;padding:10px 15px 13px;background:#101722;border-top:1px solid #2a3848}
+.engineCaption,.engineLine{justify-content:space-between;font-size:12px;margin:3px 0}
+.engineCaption{font-weight:600;margin:0 0 5px}
+.engineLine{color:#b4c1d5}
+.engineLine small,.engineCaption small{font-size:11px;font-weight:400}
+.engineLine .loaded {color:#85dfbb}
+#chosen{flex-wrap:wrap;gap:5px;color:#adbed3;font-size:12px;margin-bottom:4px}
+#chosen button{background:#243e3f;border:1px solid #355953;color:#a8e8d4;border-radius:12px;padding:4px 8px;font-size:12px}
+#inviteStaff{width:min(450px,94vw);padding:22px}
+#inviteStaff p{font-size:13px;margin:12px 0;color:#b6c4d6}
+#inviteStaff label{display:block;color:#ccdaeb;font-size:13px;margin-bottom:14px}
+#inviteStaff input,#inviteStaff select{width:100%;background:#0e151f;border:1px solid #3c5266;padding:10px;margin-top:5px;border-radius:8px}
+#inviteStaff input:focus{border-color:var(--accent)}
+#inviteStaff #staffError{color:#ffb1a1}
+@media(min-width:851px) and (max-height:770px){
+ body.wholeOffice #staffRail{gap:7px;padding-top:10px}
+ #staffRail .staffUnit{padding:5px 7px}
+ .staffFaces .staffFace{height:18px;width:18px}
+ .staffEngines{padding:6px 15px}
+}
+@media(max-width:850px){
+ body.wholeOffice .stage{display:flex;flex-direction:column}
+ body.wholeOffice .stage>.panel.canvas{height:clamp(340px,56vw,475px)}
+ body.wholeOffice #staffRail{height:410px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;align-items:center}
+ #staffRail .staffRows,#staffRail .staffTabs,#staffRail .staffEngines{grid-column:1/-1}
+ #staffRail .staffRows{align-self:stretch}
+ .staffRows:has(.staffUnit){display:grid;grid-template-columns:1fr 1fr}
+ #viewTitle{display:none}
+ .canvas nav{justify-content:center;gap:5px;padding:0 3px}
+ .canvas nav button{padding:5px}
+}
+@media(max-width:510px){
+ .canvas nav button{font-size:11px;padding:4px}
+ #staffRail .staffHeading h3{font-size:13px}
+ .staffHeading{gap:4px}
+ .staffSearch input{font-size:11px}
+ #staffRail .staffUnit{padding:4px;gap:6px}
+ .staffFaces .staffFace{height:17px;width:17px}
+ .staffFaces i{margin-left:4px}
+ .staffArrow{display:none}
+ .staffText b{font-size:12px}
+}
+#guess{width:100%;display:flex;align-items:center;text-align:left;overflow:hidden;padding:5px 8px;gap:12px;border:1px solid #474259;background:#28283d;margin:0 0 5px;color:#d4cbff;font-size:12px}
+#guess:hover{background:#32314a;border-color:#9388b2}
+#guess span:first-child{color:#d1beff;border-right:1px solid #ffffff30;padding-right:10px}
+#guess span:last-child{font-size:18px;line-height:1}
+#guess strong{font-weight:550;color:#f1edff}
+#guess small{flex:1;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#c3bede}
+#guess b{font-weight:500;max-width:35%;text-overflow:ellipsis;overflow:hidden}
+#staffRail .staffMark[data-state=preview]{width:8px;height:8px;border:2px solid #c9abfd;border-radius:100%}
+#staffRail .staffFit{color:#ccbbff;font-size:11px}
+#staffRail .staffPlan{font:13px/1.5 system-ui;color:#bfa8fc;padding:6px 6px 10px}
+#staffRail .staffProposed{border:1px dashed #7b6aa2;padding:8px 11px;background:#28293b;color:#d2c2ff;border-radius:9px}
+#staffRail .staffProposed small{display:block;color:#b6adc7}
+#staffRail .staffCoach{background:#233044;color:#cbd9ee;width:100%;border:1px solid #35445a;font:13px system-ui;margin-top:10px}
+#staffRail .staffCoach:hover{border-color:#7989a2}
+#staffRail .staffVote{display:flex;gap:8px}
+#staffRail .staffVote button{flex:1;padding:5px 9px;border-color:#39475d;background:#233044}
+#staffRail .staffVote button[aria-pressed=true]{color:#a7eed1;background:#1c3b37;border-color:#568f84}
+#staffRail .staffVote button[data-vote="-1"][aria-pressed=true]{color:#ffc49c;background:#49352f;border-color:#805a47}
+#staffNotes{width:min(485px,94vw)}
+#staffNotes p{font-size:13px;color:#b3c0d0;margin:13px 0}
+#staffNotes textarea{min-height:110px;border:1px solid #384862;padding:10px;background:#101824;border-radius:10px;display:block}
+#staffNotes textarea:focus{border-color:#8fe5cb}
+#tipStatus{color:#f7d391;margin-left:10px;font-size:12px}
+@media(max-width:700px){#guess span:first-child{display:none}#guess{gap:7px}#guess small,#guess b{font-size:11px}}
+#redirect[aria-pressed=true]{background:#47352d;border-color:#945f43;color:#ffddac}
+#latest{font-size:12px;padding:7px 10px;color:#a6f1d0;background:#183731;border-color:#2b574c}
+#staffRail .staffMember.staffRunning{position:relative;background:#1a2935;border-color:#325747;align-items:start;margin-bottom:6px;padding:9px 7px}
+#staffRail .staffRunning .staffMark{margin:8px 4px 0 0}
+#staffRail .staffStreaming{display:block;max-width:100%;margin-top:5px}
+#staffRail .staffSnippet{display:block;overflow-wrap:anywhere;white-space:pre-wrap;max-height:52px;overflow:hidden;font:12px/1.43 system-ui;color:#d9e3ed;margin:3px 0 0 -43px}
+#staffRail .staffSnippet:not(:empty)::after{content:'';display:inline-block;width:2px;height:12px;vertical-align:-2px;border-radius:4px;background:var(--swatch);margin-left:3px}
+#staffRail .staffModel,#staffRail .staffMethod{color:#99acbd;font-size:10px}
+#staffRail .staffProgress{display:flex;align-items:center;gap:12px;padding:1px 5px 9px;color:#b5cce2;font:11px Menlo,monospace}
+#staffRail .staffProgress progress{flex:1;min-width:0;height:6px;appearance:none;-webkit-appearance:none;border:0;border-radius:9px;background:#24344a}
+#staffRail progress::-webkit-progress-bar{background:#24344a;border-radius:9px}
+#staffRail progress::-webkit-progress-value{background:#81dbb6;border-radius:9px}
+@media(max-width:1010px){footer:has(#redirect:not([hidden])){flex-wrap:wrap}}
+@media(max-width:560px){footer:has(#redirect:not([hidden])) button{font-size:12px;padding:6px 8px}#staffRail .staffRunning .staffSnippet{max-height:48px}}
+
+.staffPerson .staffInvite:not(.primary){background:#202d40;color:#d9e3f2;border:1px solid #354860}
+
+/* Live draft preview, kept beside the employee list. */
+#staffRail .staffChecks{margin:2px 3px 8px;padding:12px;border:1px solid #344655;border-radius:12px;color:#b1c2d4;background:#172534;overflow-wrap:anywhere;line-height:1.45}
+#staffRail .staffChecks strong{font-size:13px;font-weight:600;color:#93e5c7}
+#staffRail .staffChecks p{margin:5px 0 0;font:12px/1.45 system-ui;color:#b4c5d6}
+#staffRail .staffChecks .staffFiles{color:#eef2fd;font-weight:550}
+#staffRail .staffChecks .warn,#staffRail .staffChecks .staffNeed{color:#ffcf97}
+#staffRail .staffChecks .staffTools{font-size:11px}
+#staffRail .staffChecks .staffLocal{display:block;width:100%;margin:12px 0 0;padding:8px;color:#b1f1db;border-color:#3e7268;background:#1a3e3b;font:550 12px system-ui}
+#staffRail .staffChecks .staffLocal:hover{background:#27534c}
+#staffRail .staffFocus{padding:0 6px 9px 10px;color:#c5bafa;font:12px/1.45 system-ui;overflow-wrap:anywhere;margin:0}
+#guess[data-warn=true]{color:#ffddb4;background:#332824;border-color:#805638}
+#guess[data-warn=true] b,#guess[data-warn=true] span:first-child{color:#ffcf97}
+#guess strong,#guess b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){#guess strong{max-width:52%}#guess small{display:none}#guess b{margin-left:auto;max-width:45%}}

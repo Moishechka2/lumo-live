@@ -1,0 +1,24 @@
+/* A local, keyboard-operable chart. No script or external renderer. */
+figure.yearSeries {
+  margin:0 auto;width:100%;max-width:520px;min-width:0;padding:16px;
+  background:var(--paper);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);
+  text-align:left;border-radius:12px;font:500 14px/1.35 system-ui;
+}
+.yearSeries figcaption {color:var(--accent);font-size:12px;letter-spacing:.025em;margin-bottom:6px}
+.yearSeries .plot {position:relative;padding-top:46px}
+.yearSeries .graph {position:relative;margin:0 6px}
+body .yearSeries .graph svg {display:block;width:100%;height:auto;max-height:none;max-width:none;aspect-ratio:300/108;margin:0;border:0;border-radius:0;color:var(--accent)}
+.yearSeries .years {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-top:14px}
+.yearSeries label{cursor:pointer;min-width:0}
+.yearSeries .year{display:block;text-align:center;padding:7px 0;border-radius:6px;font-size:12px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.yearSeries label:hover .year{background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
+.yearSeries input{position:absolute;height:1px;width:1px;padding:0;opacity:0}
+.yearSeries input:checked~.year{background:var(--ink);color:var(--paper)}
+.yearSeries input:focus-visible~.year{outline:2px solid var(--accent);outline-offset:1px}
+.yearSeries .reading {display:none;position:absolute;inset:0 auto auto 0;font:650 clamp(19px,1.8vw,26px)/1.22 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.018em}
+.yearSeries .reading strong{font:inherit}
+.yearSeries .reading small{font:500 12px/1.4 system-ui;margin-left:6px;letter-spacing:0;color:inherit;white-space:nowrap;display:inline-block}
+.yearSeries input:checked~.reading{display:block}
+.yearSeries .graph:after{content:"";position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);width:10px;height:10px;border:2px solid var(--paper);background:var(--accent);border-radius:50%;box-shadow:0 0 0 1px var(--accent)}
+@media(prefers-reduced-motion:no-preference){.yearSeries .graph:after{transition:top .22s ease-out,left .22s ease-out}}
+@media(max-width:470px){figure.yearSeries{padding:10px}.yearSeries .year{font-size:11px}.yearSeries .plot{padding-top:51px}}

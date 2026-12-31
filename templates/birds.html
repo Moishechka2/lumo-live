@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лесная столовая</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8edcc;color:#183a35;font:16px system-ui;overflow:hidden;text-align:center}svg{width:100%;height:100dvh;display:block}header,footer{position:absolute;width:100%;left:0}header{top:4%}footer{bottom:4%}h1{font:600 clamp(22px,6vh,52px) Georgia;margin:0}p{margin:.5em 0}button{background:#fffaed;color:#24413b;border:2px solid #fff9;border-radius:32px;padding:12px 19px;font:600 15px system-ui;box-shadow:0 3px 0 #305f5055;cursor:pointer}button:hover{background:#ffe5a0}button:disabled{opacity:.6;cursor:default}#status{display:inline-block;background:#163d34;color:white;border-radius:20px;padding:6px 15px;margin-bottom:12px}#wing{transform-origin:0 0}.flying #wing{animation:beat .18s infinite alternate}@keyframes beat{to{transform:rotate(78deg) scaleY(.5)}}@media(max-width:500px),(max-height:430px){button{padding:7px 10px;font-size:13px}p,#status{font-size:12px}#status{margin-bottom:5px}}
+</style>
+<svg viewBox="0 0 960 620" preserveAspectRatio="xMidYMid slice" aria-label="Кормушка в лесу"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#98d4cf"/><stop offset=".65" stop-color="#ffeac1"/><stop offset="1" stop-color="#aac783"/></linearGradient>
+<g id="tree"><path d="M0 -240L-54 -117H-31L-76 -45H-46L-96 30H96L46 -45H76L31 -117H54Z"/><path d="M0 -240V30H96L46 -45H76L31 -117H54Z" fill="#153d3c" opacity=".17"/></g></defs>
+<rect width="960" height="620" fill="url(#sky)"/><circle cx="640" cy="181" r="77" fill="#fff5c8"/>
+<path d="M0 260Q200 180 400 320T960 215V620H0" fill="#86bfa9"/><g id="forest"></g>
+<path d="M0 460Q250 392 550 478T960 400V620H0" fill="#52876c"/><path d="M0 476Q240 556 522 488T960 500V620H0" fill="#29594e"/>
+</svg>
+<svg style="position:absolute;inset:0" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+<path d="M285 325h30v190h-30z" fill="#805237"/><path d="M285 342h10v180h-10z" fill="#b8794a"/>
+<ellipse cx="300" cy="335" rx="148" ry="15" fill="#473628"/><path d="M152 318v19q148 40 296 0v-19" fill="#b8683f"/><ellipse cx="300" cy="318" rx="148" ry="18" fill="#ffce88"/><ellipse cx="300" cy="317" rx="133" ry="12" fill="#935335"/>
+<g id="meal"></g>
+<g id="bird"><path d="M-15 18v22l13 1M9 22v18l12 1" stroke="#382d32" stroke-width="4" fill="none"/>
+<path d="M-24 0l-71 -26 18 26 52 15" fill="var(--dark)"/>
+<ellipse rx="53" ry="34" fill="var(--belly)"/><circle cx="30" cy="-22" r="31" fill="var(--dark)"/>
+<ellipse cx="29" cy="-13" rx="22" ry="15" fill="var(--cheek)"/>
+<path d="M58 -26l22 10 -23 5" fill="#e69a35"/><circle cx="42" cy="-29" r="7" fill="#fff"/><circle cx="44" cy="-29" r="4.8" fill="#151d2b"/>
+<g id="wing"><path d="M14 4Q5 -45 -68 -5Q-16 41 14 4" fill="var(--dark)"/><path d="M-18 -14l-11 21M-29 -12l-10 15" stroke="#fff9" stroke-width="5"/></g></g></svg>
+<header><h1>Лесная столовая</h1><p id="score"></p></header>
+<footer><span id="status" role="status"></span><div><button>🌻 Семечки</button> <button>🍒 Ягоды</button> <button>🌾 Зёрна</button></div></footer>
+<script>
+const $=s=>document.getElementById(s)
+for(let i=0;i<32;i++)$('forest').innerHTML+='<use href="#tree" fill="'+(i<16?'#639d86':'#346958')+'" transform="translate('+((i%16)*70-20)+' '+(i<16?400:480)+') scale('+(.45+Math.abs(i%16-7)*.15+.22*Math.sin(i*37))+')"/>'
+const birds=[['Синица','#243b50','#ffcd39','#fff7db',0],['Снегирь','#262e42','#ee5744','#ff8968',1],['Воробей','#744326','#d79d61','#fff0cb',2],['Лазоревка','#23779a','#ffdf55','#fffdf0',0],['Свиристель','#5a4155','#be826d','#efbf87',1]]
+let n=0,mode='in',start=performance.now(),b=$('bird'),buttons=[...document.querySelectorAll('button')]
+function change(s){mode=s;start=performance.now();buttons.forEach(x=>x.disabled=s!=='wait');b.classList.toggle('flying',s==='in'||s==='out')}
+function arrive(){let [name,dark,belly,cheek,i]=birds[n%5];b.style.cssText='--dark:'+dark+';--belly:'+belly+';--cheek:'+cheek;$('score').textContent='Накормлено '+n+'  ·  '+name;$('status').textContent='Гость на подлёте';change('in')}
+buttons.forEach((btn,i)=>btn.onclick=()=>{if(mode!=='wait')return;if(i!==birds[n%5][4]){$('status').textContent='Попробуй другой корм';return}
+for(let j=0;j<10;j++)$('meal').innerHTML+='<circle cx="'+(310+j*4)+'" cy="'+(314+5*Math.sin(j*12))+'" r="'+(i===1?6:3)+'" fill="'+['#222638','#ee4946','#ffdb62'][i]+'"/>'
+$('status').textContent='Приятного аппетита!';change('eat')})
+function frame(now){let t=Math.max(0,(now-start)/1000),x=245,y=273,r=0
+if(mode==='in'){x-=680*Math.max(0,1-t)**2;y-=150*Math.max(0,1-t)+25*Math.sin(Math.min(1,t)*Math.PI);if(t>=1){change('wait');$('status').textContent='Выбери корм · '+buttons[birds[n%5][4]].textContent}}
+else if(mode==='wait')y+=2*Math.sin(t*4)
+else if(mode==='eat'){r=38*Math.sin(t*9)**2;if(t>1.1){$('meal').replaceChildren();n++;$('score').textContent='Накормлено '+n;$('status').textContent='До встречи!';change('out')}}
+else{x+=650*t*t;y-=240*t;if(t>1.2)arrive()}
+b.setAttribute('transform','translate('+x+' '+y+') rotate('+r+')');requestAnimationFrame(frame)}
+arrive();requestAnimationFrame(frame)
+</script></html>

@@ -1,0 +1,39 @@
+<style>
+#sections>div{min-width:0}
+.sectionSearch{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border:1px solid currentColor;border-radius:14px}
+.sectionSearch input,.sectionSearch button{font:inherit;font-size:16px;color:inherit;background:none;border:0}
+.sectionSearch input{min-width:0;width:100%;padding:6px 0}
+.sectionSearch button{cursor:pointer;background:var(--ink);color:var(--paper);border-radius:8px;padding:9px 14px}
+.sectionSearch :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#matches{display:block;font-size:14px;padding:10px 0 14px}
+</style>
+<div class="sectionSearch" role="search">
+<input id="sectionQuery" type="search" aria-label="Поиск по разделам" placeholder="Поиск по разделам" autocomplete="off">
+<button type="button" id="clearQuery">Сбросить</button>
+</div>
+<output id="matches" aria-live="polite"></output>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const field=document.querySelector('#sectionQuery'), status=document.querySelector('#matches')
+ const normalize=s=>s.toLocaleLowerCase('ru').replaceAll('ё','е').normalize('NFC')
+ const entries=Array.from(document.querySelectorAll('#sections details'),el=>({
+   el,text:normalize(el.querySelector('summary span').textContent+' '+el.querySelector('p').textContent),open:el.open
+ }))
+ let searching=false
+ function filter(){
+  const words=normalize(field.value).trim().split(/\s+/).filter(Boolean)
+  let n=0
+  for(const entry of entries){
+   if(!searching)entry.open=entry.el.open
+   entry.el.hidden=!words.every(word=>entry.text.includes(word))
+   if(!entry.el.hidden)n++
+   entry.el.open=words.length?!entry.el.hidden:entry.open
+  }
+  searching=words.length>0
+  status.textContent=!n?'Совпадений нет. Измените запрос.':searching?'Найдено разделов · '+n:'Всего разделов · '+n
+ }
+ field.addEventListener('input',filter)
+ document.querySelector('#clearQuery').onclick=()=>{field.value='';filter();field.focus()}
+ filter()
+})
+</script>

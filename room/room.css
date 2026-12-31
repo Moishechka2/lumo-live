@@ -1,0 +1,76 @@
+.roomSpace{isolation:isolate;position:relative;overflow:hidden;flex:1;min-height:0;background:radial-gradient(ellipse at 49% 53%,#57606c 0,#283343 48%,#151f2c 83%);color-scheme:dark;container-type:inline-size}
+.roomSpace.evening{background:radial-gradient(ellipse at 49% 53%,#41404f,#171f34 56%,#0d1420)}
+.roomSpace canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;filter:drop-shadow(0 11px 15px #0e0a1555);outline:none}
+.roomSpace .roomControls{position:absolute;top:12px;right:12px;display:flex;gap:3px;align-items:center;padding:4px;border-radius:13px;border:1px solid #ffffff24;background:#131c2ee6;box-shadow:0 6px 24px #11152224;z-index:5}
+.roomSpace button.roomTool{width:30px;min-width:0;height:29px;padding:0;display:grid;place-items:center;line-height:1;font-size:18px;border:0;background:none;color:#eef6ff;margin:0;border-radius:8px;cursor:pointer}
+.roomSpace button.roomTool:hover,.roomSpace button.roomTool[aria-pressed=true]{background:#ffffff1a}
+.roomSpace button.roomTool:first-child{width:auto;padding:0 10px;font:550 12px system-ui}
+.roomSpace .roomLabels{position:absolute;inset:0;pointer-events:none}
+.roomSpace button.roomBadge{position:absolute;cursor:pointer;transform:translate(-50%,-50%);white-space:nowrap;display:flex;align-items:center;gap:6px;max-width:202px;padding:6px 10px;pointer-events:auto;font:12px/1.1 -apple-system,system-ui;color:white;border:1px solid #ffffff35;background:#172031eb;box-shadow:0 3px 8px #0e152747;border-radius:9px}
+.roomSpace .roomBadge[hidden]{display:none}
+.roomSpace button.roomBadge:hover,.roomSpace button.roomBadge:focus-visible{border-color:var(--swatch);background:#142036;z-index:6}
+.roomSpace .roomBadge .lamp{border-radius:100%;display:block;width:7px;height:7px;flex-shrink:0;background:var(--swatch);opacity:.6}
+.roomSpace .roomBadge .person{color:var(--swatch);font-weight:650}
+.roomSpace .roomBadge .job{font-size:11px;text-overflow:ellipsis;overflow:hidden;color:#e3e7ed}
+.roomSpace .roomBadge.isLive{border-color:var(--swatch)}
+.roomSpace .roomBadge.isLive .lamp{opacity:1;box-shadow:0 0 7px var(--swatch)}
+.roomSpace .roomBadge.isDone .lamp{background:none;opacity:1;width:auto;height:auto}
+.roomSpace .roomBadge.isDone .lamp::after{content:'✓';color:var(--swatch)}
+.roomSpace.roomCompact .job{display:none}
+.roomSpace.roomMini button.roomBadge{font-size:10px;padding:4px 6px;gap:4px}
+#floor.roomWide,.roomSpace.roomWide{position:fixed;inset:0;height:100dvh;width:100vw;z-index:800;background-color:#17212f}
+@container(max-width:500px){.roomSpace .roomControls{top:6px;right:6px;transform-origin:top right;transform:scale(.88)}}
+.roomSpace .roomLabels{z-index:3}
+.roomSpace .roomFlow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden}
+.roomSpace .roomFlow path{fill:none;stroke:#afffed;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 1px 2px #12253f);stroke-dasharray:13 7;animation:roomFlowMove .6s linear infinite}
+.roomSpace .roomFlow path.roomGlow{stroke:#3ce9c7;stroke-width:5;opacity:.5;filter:blur(2px);stroke-dasharray:none;animation:none}
+.roomSpace .roomFlow polygon{fill:#fff;stroke:#0b8b79;stroke-width:1;paint-order:stroke}
+.roomSpace .roomFlow circle{fill:#c5fff1;stroke:#224850;stroke-width:1}
+@keyframes roomFlowMove{to{stroke-dashoffset:-20}}
+@media(prefers-reduced-motion:reduce){.roomSpace .roomFlow path{animation:none}}
+.roomSpace button.roomZone{
+ position:absolute;display:flex;align-items:center;gap:8px;transform:translate(-50%,-50%);
+ pointer-events:auto;cursor:pointer;white-space:nowrap;min-width:0;max-width:min(27%,204px);
+ min-height:0;width:auto;height:auto;margin:0;padding:5px 6px 5px 10px;
+ font:600 12px/1.2 -apple-system,system-ui;color:#fafbff;
+ border:1px solid #ffffff36;border-radius:10px;
+ background:linear-gradient(180deg,#263145f7,#121b2af7);
+ box-shadow:0 3px 8px #0f172a4a,inset 0 1px #ffffff0f
+}
+.roomSpace button.roomZone[hidden],.roomSpace button.roomBadge[hidden]{display:none}
+.roomSpace .roomZone i{background:var(--zone);height:13px;width:3px;flex-shrink:0;border-radius:3px}
+.roomSpace .roomZone b,.roomSpace .roomBadge .person{overflow:hidden;text-overflow:ellipsis}
+.roomSpace .roomZone span{border-radius:6px;min-width:20px;padding:3px 4px;background:#ffffff13;color:var(--zone);font:650 11px/1.2 system-ui}
+.roomSpace button.roomZone:hover,.roomSpace button.roomZone:focus-visible{border-color:var(--zone);background:#152438;z-index:4}
+.roomSpace .roomVacancy{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:4px;transform:translate(-50%,-50%);min-height:26px;margin:0;padding:2px 8px;font-size:11px;font-weight:600;background:#123731f5;color:#b1ffed;border:1px solid #78c9b8;border-radius:8px;cursor:pointer}
+.roomSpace .roomVacancy b{font-size:16px;line-height:1}
+.roomSpace .roomVacancy[hidden]{display:none}
+.roomSpace .roomVacancy:hover{background:#1b534b}
+.roomSpace button:focus-visible{outline:2px solid #d7fff5;outline-offset:2px}
+@container(max-width:540px){.roomSpace .roomVacancy span{display:none}}
+.roomSpace.roomCampus button.roomBadge{width:auto;height:auto;min-width:0;min-height:0;margin:0}
+.roomSpace.roomDepartment button.roomBadge{font-size:11px;gap:5px;padding:4px 7px;max-width:min(var(--deskWidth),14%,130px)}
+.roomSpace.roomDepartment .roomBadge .job,.roomSpace.roomOverview .roomBadge .job,.roomSpace.roomOverview.roomPins .roomBadge .person{display:none}
+.roomSpace.roomOverview button.roomBadge{padding:3px 4px;max-width:var(--pinWidth,var(--deskWidth));gap:3px;justify-content:center;--swatch:#77ffce!important;border-radius:7px;background:#102e2df5;font:600 10px/1.1 -apple-system,system-ui}
+.roomSpace.roomOverview .roomBadge::before{content:'';position:absolute;inset:-3px}
+.roomSpace.roomOverview .roomBadge .lamp{width:5px;height:5px}
+.roomSpace.roomCampus .roomBadge.isSuggested{--swatch:#dbccff!important;border-color:#c5a6f2;background:#332a4eef}
+.roomSpace.roomCampus .roomBadge.isSuggested:not(.isQuestion) .lamp,.roomSpace.roomOverview.roomPins .roomBadge.isSuggested:not(.isQuestion){display:none}
+.roomSpace.roomOverview.roomPins button.roomBadge{width:13px;height:13px;border-radius:50%;padding:0}
+.roomSpace.roomOverview.roomPins button.roomBadge.isQuestion{width:17px;height:17px}
+@media(prefers-reduced-motion:no-preference){
+ .roomSpace.roomCampus .roomBadge.isLive:not(.isQuestion) .lamp{animation:roomPulse 1.65s ease infinite}
+}
+@keyframes roomPulse{0%,100%{opacity:.64}50%{opacity:1;transform:scale(1.37)}}
+.roomSpace.roomCampus .roomBadge.isQuestion{--swatch:#ffdf88!important;border-color:var(--swatch);background:#412d1c}
+.roomSpace.roomCampus .roomBadge.isQuestion .lamp{height:auto;opacity:1;color:#ffdf88;background:none;box-shadow:none;width:auto;font:750 13px/1 system-ui}
+.roomSpace.roomCampus .roomBadge.isQuestion .lamp::after{content:'?'}
+@container(max-width:760px){
+ .roomSpace button.roomZone{font-size:10px;padding:3px 4px 3px 6px;gap:4px}
+ .roomSpace .roomZone span{font-size:10px;padding:2px;min-width:14px}
+ .roomSpace.roomDepartment button.roomBadge{max-width:min(var(--deskWidth),16%);font-size:10px;gap:3px;padding:3px 4px}
+}
+@container(max-width:450px){
+ .roomSpace button.roomZone{border-color:var(--zone);padding:4px;max-width:29%;font-size:clamp(9px,2.84cqw,10px)}
+ .roomSpace .roomZone span,.roomSpace .roomZone i{display:none}
+}
